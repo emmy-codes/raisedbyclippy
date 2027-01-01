@@ -1,0 +1,321 @@
+/* Reset default browser spacing so the desktop fills the whole screen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #008080;
+    /* Classic Windows 95 teal */
+    color: #000000;
+    font-family: "MS Sans Serif", Tahoma, Arial, sans-serif;
+    font-size: 13px;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    /* Prevents accidental text highlight while dragging */
+}
+
+/* Main Desktop Area */
+.desktop {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 36px);
+    /* Leaves room for the 36px taskbar */
+    padding: 16px;
+}
+
+/* Left Column Icons */
+.icon-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 84px;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 1px dotted transparent;
+    color: #FFFFFF;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: center;
+}
+
+.desktop-icon:focus,
+.desktop-icon:hover {
+    background-color: rgba(0, 0, 128, 0.45);
+    border-color: #FFFFFF;
+}
+
+.icon-glyph {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.recycle-bin {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+}
+
+/* Windows 95 Box & Bevel Styling */
+.window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(440px, calc(100% - 32px));
+    background-color: #C0C0C0;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #DFDFDF;
+    padding: 2px;
+    z-index: 10;
+}
+
+.title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000080;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 3px 4px 3px 6px;
+    cursor: move;
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.win-btn {
+    width: 18px;
+    height: 16px;
+    padding: 0;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    background-color: #C0C0C0;
+    border-top: 1px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    cursor: pointer;
+}
+
+.win-btn:disabled {
+    color: #808080;
+    cursor: default;
+}
+
+.menu-bar {
+    display: flex;
+    gap: 12px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-bottom: 1px solid #808080;
+}
+
+.window-body {
+    padding: 16px;
+    text-align: center;
+}
+
+.notepad-body {
+    background-color: #FFFFFF;
+    margin: 4px;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    text-align: left;
+}
+
+.headline {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.subtext {
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.status-line {
+    margin: 0 0 16px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #000080;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+/* Raised Retro Buttons */
+.retro-btn,
+.start-btn,
+.taskbar-tab {
+    display: inline-block;
+    background-color: #C0C0C0;
+    color: #000000;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+/* Flipped borders create the "pressed in" effect */
+.retro-btn:active,
+.start-btn:active,
+.taskbar-tab.active {
+    border-top: 2px solid #000000;
+    border-left: 2px solid #000000;
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    box-shadow: inset 1px 1px 0 #808080;
+}
+
+.footer-note {
+    margin: 0;
+    font-size: 11px;
+    font-style: italic;
+    color: #404040;
+}
+
+/* Start Menu Popup */
+.start-menu {
+    position: fixed;
+    left: 2px;
+    bottom: 36px;
+    width: 190px;
+    display: flex;
+    background-color: #C0C0C0;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    z-index: 100;
+}
+
+.start-sidebar {
+    width: 24px;
+    background-color: #808080;
+    color: #DFDFDF;
+    font-weight: bold;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+}
+
+.start-sidebar span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.start-items {
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    flex: 1;
+}
+
+.start-items button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.start-items button:hover {
+    background-color: #000080;
+    color: #FFFFFF;
+}
+
+.divider {
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #FFFFFF;
+    margin: 3px 0;
+}
+
+/* Bottom Taskbar */
+.taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background-color: #C0C0C0;
+    border-top: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    z-index: 90;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+}
+
+.taskbar-tab {
+    min-width: 120px;
+    text-align: left;
+    padding: 4px 8px;
+}
+
+.system-tray {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+}
+
+/* Utility class to show/hide windows and menus */
+.hidden {
+    display: none !important;
+}
+
+/* Make the buttons stack cleanly on very small phones */
+@media (max-width: 480px) {
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+}
